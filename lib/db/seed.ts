@@ -12,6 +12,11 @@ import { deleteEcho, insertEcho, listEchoes } from './echoes';
  */
 
 const DEMO_PREFIX = 'demo-';
+
+/** Demo rows are web-only props; they never leave the device. */
+export function isDemoId(id: string): boolean {
+  return id.startsWith(DEMO_PREFIX);
+}
 const DEMO_DURATION_MS = 2000;
 const DAY_MS = 86_400_000;
 
@@ -103,7 +108,7 @@ function demoBars(seed: number): number[] {
 
 /** Whether any demo rows are currently present. */
 export function hasDemo(): boolean {
-  return listEchoes().some((e) => e.id.startsWith(DEMO_PREFIX));
+  return listEchoes().some((e) => isDemoId(e.id));
 }
 
 /**
@@ -136,7 +141,7 @@ export async function seedDemo(): Promise<void> {
 
 /** Remove every demo row and its files. */
 export async function clearDemo(): Promise<void> {
-  const demo = listEchoes().filter((e) => e.id.startsWith(DEMO_PREFIX));
+  const demo = listEchoes().filter((e) => isDemoId(e.id));
   for (const echo of demo) {
     deleteEcho(echo.id);
     await deleteAudio(echo.audioPath);

@@ -60,7 +60,29 @@
     "languageTr": "Türkçe",
     "about": "About",
     "privacyPolicy": "Privacy policy",
-    "version": "Version"
+    "version": "Version",
+    "cloud": {
+      "title": "Cloud backup",
+      "description": "Optional. Sign in to back up your echoes and keep them in step across devices. Without an account, everything stays on this device.",
+      "email": "Email",
+      "password": "Password",
+      "signIn": "Sign in",
+      "signUp": "Create account",
+      "account": "Account",
+      "lastSynced": "Last synced",
+      "never": "Not yet",
+      "syncNow": "Sync now",
+      "signOut": "Sign out",
+      "deleteAccount": "Delete account",
+      "deleteTitle": "Delete your cloud account?",
+      "deleteMessage": "Your backup and account are erased for good. Echoes on this device stay.",
+      "confirmEmail": "Check your inbox to confirm your email, then sign in.",
+      "synced": "Backup is up to date.",
+      "syncFailed": "Sync failed. Try again later.",
+      "authFailed": "We couldn’t sign you in. Check your email and password.",
+      "missingFields": "Enter your email and a password of at least 6 characters.",
+      "deleted": "Your cloud account is deleted."
+    }
   },
   "onboarding": {
     "slide1": {

@@ -41,3 +41,17 @@ export function listUnsynced(): EchoRow[] {
 export function markSynced(id: string, syncedAt: number): void {
   db.update(echoes).set({ syncedAt }).where(eq(echoes.id, id)).run();
 }
+
+/** Insert a row, or overwrite every column of an existing one (used by cloud pull). */
+export function upsertEcho(row: NewEchoRow): void {
+  const { id: _id, ...rest } = row;
+  db.insert(echoes).values(row).onConflictDoUpdate({ target: echoes.id, set: rest }).run();
+}
+
+/**
+ * Forget every row's push state so the next sync re-uploads it. Called when the
+ * signed-in account changes or is deleted, since `syncedAt` is per account.
+ */
+export function clearSyncState(): void {
+  db.update(echoes).set({ syncedAt: null }).run();
+}

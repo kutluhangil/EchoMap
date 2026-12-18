@@ -5,6 +5,7 @@ import * as repo from '@/lib/db/echoes';
 import type { EchoRow } from '@/lib/db/schema';
 import { clearDemo as clearDemoData, seedDemo as seedDemoData } from '@/lib/db/seed';
 import { audioUri, deleteAudio, persistRecording } from '@/lib/storage/files';
+import { queueRemoteDelete } from '@/lib/sync/sync-engine';
 import { createId } from '@/lib/utils/id';
 
 /** A geotagged sound memory (the SQLite row shape). */
@@ -105,6 +106,8 @@ export const useEchoStore = create<EchoState>((set, get) => ({
     // Use the stored path: real recordings are .m4a, demo audio is .wav.
     const target = get().echoes.find((e) => e.id === id);
     repo.deleteEcho(id);
+    // A pushed echo must also leave the cloud; the queue survives being offline.
+    if (target?.syncedAt != null) queueRemoteDelete(id);
     await deleteAudio(target?.audioPath ?? audioUri(id));
     await deleteWaveform(id);
     set((state) => ({ echoes: state.echoes.filter((e) => e.id !== id) }));

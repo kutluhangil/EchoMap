@@ -60,7 +60,29 @@
     "languageTr": "Türkçe",
     "about": "Hakkında",
     "privacyPolicy": "Gizlilik politikası",
-    "version": "Sürüm"
+    "version": "Sürüm",
+    "cloud": {
+      "title": "Bulut yedeği",
+      "description": "İsteğe bağlı. Giriş yaparsan yankıların yedeklenir ve cihazların arasında eşit kalır. Hesap olmadan her şey bu cihazda kalır.",
+      "email": "E-posta",
+      "password": "Şifre",
+      "signIn": "Giriş yap",
+      "signUp": "Hesap oluştur",
+      "account": "Hesap",
+      "lastSynced": "Son eşitleme",
+      "never": "Henüz yok",
+      "syncNow": "Şimdi eşitle",
+      "signOut": "Çıkış yap",
+      "deleteAccount": "Hesabı sil",
+      "deleteTitle": "Bulut hesabın silinsin mi?",
+      "deleteMessage": "Yedeğin ve hesabın kalıcı olarak silinir. Bu cihazdaki yankılar kalır.",
+      "confirmEmail": "E-postanı doğrulamak için gelen kutuna bak, sonra giriş yap.",
+      "synced": "Yedek güncel.",
+      "syncFailed": "Eşitleme başarısız. Daha sonra tekrar dene.",
+      "authFailed": "Giriş yapılamadı. E-postanı ve şifreni kontrol et.",
+      "missingFields": "E-postanı ve en az 6 karakterlik bir şifre gir.",
+      "deleted": "Bulut hesabın silindi."
+    }
   },
   "onboarding": {
     "slide1": {

@@ -1,10 +1,16 @@
-import { type ReactNode } from 'react';
 import Constants from 'expo-constants';
 import { ExternalLink } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CloudSection } from '@/components/settings/CloudSection';
+import {
+  SettingsField,
+  SettingsRow,
+  SettingsSection,
+  settingsStyles,
+} from '@/components/settings/SettingsSection';
 import { Pressable, Segmented, Text, type SegmentedOption } from '@/components/ui';
 import { links } from '@/lib/links';
 import {
@@ -15,8 +21,9 @@ import {
 import { useTheme } from '@/theme/ThemeProvider';
 
 /**
- * Preferences: theme and language (both persisted, both applied live), plus
- * an about block. Kept deliberately short — the app has few knobs.
+ * Preferences: theme and language (both persisted, both applied live), the
+ * optional cloud backup, and an about block. Kept deliberately short — the app
+ * has few knobs.
  */
 export default function SettingsScreen() {
   const { colors, space } = useTheme();
@@ -41,6 +48,7 @@ export default function SettingsScreen() {
   return (
     <ScrollView
       style={{ backgroundColor: colors.background }}
+      keyboardShouldPersistTaps="handled"
       contentContainerStyle={{
         paddingTop: insets.top + space.lg,
         paddingHorizontal: space.lg,
@@ -50,86 +58,42 @@ export default function SettingsScreen() {
     >
       <Text variant="hero">{t('settings.title')}</Text>
 
-      <Section title={t('settings.appearance')}>
-        <Setting label={t('settings.theme')}>
+      <SettingsSection title={t('settings.appearance')}>
+        <SettingsField label={t('settings.theme')}>
           <Segmented
             options={themeOptions}
             value={theme}
             onChange={setTheme}
             accessibilityLabel={t('settings.theme')}
           />
-        </Setting>
-        <Setting label={t('settings.language')}>
+        </SettingsField>
+        <SettingsField label={t('settings.language')}>
           <Segmented
             options={languageOptions}
             value={language}
             onChange={setLanguage}
             accessibilityLabel={t('settings.language')}
           />
-        </Setting>
-      </Section>
+        </SettingsField>
+      </SettingsSection>
 
-      <Section title={t('settings.about')}>
+      <CloudSection />
+
+      <SettingsSection title={t('settings.about')}>
         <Pressable
           accessibilityRole="link"
           onPress={() => void Linking.openURL(links.privacyPolicy)}
-          style={styles.row}
+          style={settingsStyles.row}
         >
           <Text variant="bodyMedium">{t('settings.privacyPolicy')}</Text>
           <ExternalLink color={colors.textMuted} size={18} strokeWidth={1.5} />
         </Pressable>
-        <View style={styles.row}>
-          <Text variant="bodyMedium">{t('settings.version')}</Text>
+        <SettingsRow label={t('settings.version')}>
           <Text variant="data" color="textMuted">
             {Constants.expoConfig?.version ?? '—'}
           </Text>
-        </View>
-      </Section>
+        </SettingsRow>
+      </SettingsSection>
     </ScrollView>
   );
 }
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  const { colors, radius, space } = useTheme();
-  return (
-    <View style={{ gap: space.sm }}>
-      <Text variant="label" color="textMuted" accessibilityRole="header">
-        {title}
-      </Text>
-      <View
-        style={[
-          styles.card,
-          {
-            backgroundColor: colors.surface,
-            borderColor: colors.border,
-            borderRadius: radius.lg,
-            padding: space.lg,
-            gap: space.lg,
-          },
-        ]}
-      >
-        {children}
-      </View>
-    </View>
-  );
-}
-
-function Setting({ label, children }: { label: string; children: ReactNode }) {
-  const { space } = useTheme();
-  return (
-    <View style={{ gap: space.sm }}>
-      <Text variant="bodyMedium">{label}</Text>
-      {children}
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  card: { borderWidth: 1 },
-  row: {
-    minHeight: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-});

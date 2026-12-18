@@ -40,6 +40,15 @@ export async function audioExists(uri: string): Promise<boolean> {
   return (await FileSystem.getInfoAsync(uri)).exists;
 }
 
+/** Download remote audio into the sandbox under the echo id. */
+export async function downloadAudio(url: string, id: string): Promise<string> {
+  await ensureAudioDir();
+  const dest = audioUri(id);
+  const result = await FileSystem.downloadAsync(url, dest);
+  if (result.status !== 200) throw new Error(`Audio download failed (${result.status})`);
+  return dest;
+}
+
 /** Read an audio file as base64 (used by export and cloud upload). */
 export async function readAudioBase64(uri: string): Promise<string> {
   return FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });

@@ -9,6 +9,7 @@ import { initI18n } from '@/lib/i18n';
 import { LanguageSync } from '@/lib/i18n/LanguageSync';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { DatabaseProvider } from './DatabaseProvider';
+import { SyncRunner } from './SyncRunner';
 
 // Initialize i18next as a one-time side effect when this module loads, so the
 // first render already has translations available.
@@ -32,7 +33,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
           <BottomSheetModalProvider>
             <LanguageSync />
             <ThemedStatusBar />
-            <DatabaseProvider>{children}</DatabaseProvider>
+            <DatabaseProvider>
+              <SyncRunner />
+              {children}
+            </DatabaseProvider>
             <ToastHost />
           </BottomSheetModalProvider>
         </ThemeProvider>
