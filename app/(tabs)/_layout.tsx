@@ -1,12 +1,11 @@
 import { Tabs } from 'expo-router';
-import { Clock, MapPin } from 'lucide-react-native';
+import { Clock, MapPin, Settings } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 
 import { useTheme } from '@/theme/ThemeProvider';
 
 /**
- * Two-tab shell: map (primary) and timeline. The floating record button is
- * added by the Memory Weaver.
+ * Tab shell: map (primary), timeline, and settings.
  */
 export default function TabsLayout() {
   const { colors } = useTheme();
@@ -35,6 +34,13 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.timeline'),
           tabBarIcon: ({ color, size }) => <Clock color={color} size={size} strokeWidth={1.5} />,
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: t('settings.title'),
+          tabBarIcon: ({ color, size }) => <Settings color={color} size={size} strokeWidth={1.5} />,
         }}
       />
     </Tabs>

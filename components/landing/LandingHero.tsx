@@ -7,11 +7,11 @@ import { Linking, ScrollView, StyleSheet, useWindowDimensions, View } from 'reac
 import { GlobeScene } from '@/components/globe/GlobeScene';
 import { PulseRing } from '@/components/motion/PulseRing';
 import { Button, Text } from '@/components/ui';
+import { links } from '@/lib/links';
 import { isLocated, useEchoStore } from '@/store/useEchoStore';
 import { palette } from '@/theme/colors';
 import { fontFamily } from '@/theme/fonts';
 
-const GITHUB_URL = 'https://github.com/kutluhangil/EchoMap';
 const FALLBACK_FOCUS = { lat: 39, lng: 35 };
 
 /**
@@ -82,7 +82,7 @@ export function LandingHero() {
             <Button
               label={t('landing.ctaGithub')}
               variant="secondary"
-              onPress={() => void Linking.openURL(GITHUB_URL)}
+              onPress={() => void Linking.openURL(links.source)}
               fullWidth={!isWide}
             />
           </View>
