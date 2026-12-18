@@ -30,10 +30,13 @@ export const palette = {
   warning: '#D9A441',
   error: '#C75D5D',
 
-  // Map tints (consumed by the Cartographer's custom Mapbox style)
+  // Map tints (consumed by the slate Mapbox style in components/map/slateStyle.ts)
   mapLand: '#1B2128',
   mapWater: '#11161B',
   mapContour: '#2C3640',
+  mapRoadMajor: '#36414C',
+  mapPark: '#1C2522',
+  mapBuilding: '#222A33',
 
   white: '#FFFFFF',
 } as const;

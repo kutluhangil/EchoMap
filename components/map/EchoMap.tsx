@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Mapbox, { Camera, MapView, MarkerView, UserLocation } from '@rnmapbox/maps';
 import { Crosshair } from 'lucide-react-native';
-import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Pressable } from '@/components/ui';
@@ -10,6 +11,7 @@ import { isLocated, useEchoStore } from '@/store/useEchoStore';
 import { palette } from '@/theme/colors';
 import { DEFAULT_CENTER, DEFAULT_ZOOM, MAP_STYLE_URL, MAPBOX_TOKEN } from './mapStyle';
 import { PinCluster } from './PinCluster';
+import { slateStyleJSON } from './slateStyle';
 import { SoundRingPin } from './SoundRingPin';
 
 Mapbox.setAccessToken(MAPBOX_TOKEN);
@@ -28,6 +30,12 @@ export function EchoMap({ onSelectEcho }: EchoMapProps) {
   const echoes = useEchoStore((s) => s.echoes);
   const cameraRef = useRef<Camera>(null);
   const insets = useSafeAreaInsets();
+  const { i18n } = useTranslation();
+  // Labels follow the app language; the slate style is cached per language.
+  const styleProps =
+    Platform.OS === 'web'
+      ? { styleURL: MAP_STYLE_URL }
+      : { styleJSON: slateStyleJSON(i18n.language === 'tr' ? 'tr' : 'en') };
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   // Only echoes with a fix can be placed; the rest live in the timeline.
@@ -96,7 +104,7 @@ export function EchoMap({ onSelectEcho }: EchoMapProps) {
     <View style={styles.fill}>
       <MapView
         style={styles.fill}
-        styleURL={MAP_STYLE_URL}
+        {...styleProps}
         scaleBarEnabled={false}
         compassEnabled={false}
         attributionPosition={{ bottom: 8, left: 8 }}

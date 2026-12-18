@@ -5,9 +5,9 @@ export const MAPBOX_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN ?? '';
 export const isMapConfigured = MAPBOX_TOKEN.length > 0;
 
 /**
- * Base map style. Mapbox's dark style reads as the cool, desaturated "slate
- * world" of the design thesis. A bespoke slate style can be built in Mapbox
- * Studio and swapped in here without touching the map components.
+ * Web fallback. The web MapView only takes a style URL, so it keeps Mapbox's
+ * dark style, the closest stock match; native draws the bespoke slate style
+ * from slateStyle.ts.
  */
 export const MAP_STYLE_URL = 'mapbox://styles/mapbox/dark-v11';
 
