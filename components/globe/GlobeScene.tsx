@@ -2,7 +2,9 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { AdditiveBlending, BackSide, Color, type Group, Quaternion, Vector3 } from 'three';
 
+import { palette } from '@/theme/colors';
 import { latLngToVector3 } from './geo';
+import { getLandTexture } from './land-texture';
 import { MemoryPoints, type GlobePoint } from './MemoryPoints';
 import { atmosphereFragmentShader, atmosphereVertexShader } from './shaders/atmosphere';
 import { earthFragmentShader, earthVertexShader } from './shaders/earth';
@@ -57,6 +59,8 @@ export function GlobeScene({
     () => ({
       uLandColor: { value: new Color(landColor) },
       uRimColor: { value: new Color(rimColor) },
+      uCoastColor: { value: new Color(palette.fog) },
+      uLandMask: { value: getLandTexture() },
     }),
     [landColor, rimColor],
   );
@@ -121,7 +125,7 @@ export function GlobeScene({
           />
         </mesh>
 
-        {/* Faint graticule to read as a globe without a photographic texture. */}
+        {/* Faint graticule over the continents for a sense of curvature. */}
         <mesh>
           <sphereGeometry args={[RADIUS * 1.004, 24, 16]} />
           <meshBasicMaterial color={rimColor} wireframe transparent opacity={0.06} />

@@ -23,6 +23,21 @@ module.exports = defineConfig([
     },
   },
   {
+    // Build scripts run under plain Node (CommonJS), not the app runtime.
+    files: ['scripts/**/*.js'],
+    languageOptions: {
+      globals: {
+        require: 'readonly',
+        module: 'writable',
+        __dirname: 'readonly',
+        process: 'readonly',
+        console: 'readonly',
+        Buffer: 'readonly',
+        fetch: 'readonly',
+      },
+    },
+  },
+  {
     ignores: ['dist/*', '.expo/*', 'node_modules/*', 'lib/db/migrations/*'],
   },
 ]);
