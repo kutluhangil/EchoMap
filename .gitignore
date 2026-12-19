@@ -47,3 +47,6 @@ example
 /ios
 /android
 .vercel
+
+# server deploy
+deploy/tunnel.env

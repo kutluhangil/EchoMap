@@ -139,3 +139,14 @@ zorunlu kılar.
 ve globe'a bak; Supabase açarsan iki cihazla senkronu dene.
 
 Her şey çalışır durumda. Takıldığın maddede söyle, birlikte hallederiz.
+
+## Web demo (ev sunucusu) [✅ 19 Ara 2026]
+
+- ✅ Vercel'den ev sunucusuna taşındı: **https://echomap.kutluhangil.dev**
+  (nginx + Cloudflare Tunnel, `deploy/`). Güncellemek: `npm run deploy:web`.
+- ✅ Web'de SQLite açılmıyordu (açılışta senkron açma zaman aşımı + expo-sqlite'ın
+  255 baytı aşan sonuçları bozması, yaması `patches/`'te); demo kayıtları, dalga
+  formları ve Skia artık web'de çalışıyor.
+- ⬜ `.env`'e `EXPO_PUBLIC_MAPBOX_TOKEN` koyup `npm run deploy:web` çalıştır; yoksa web
+  haritası "token gerekli" ekranını gösterir.
+- ⬜ Eski Vercel projesini (echo-map-seven) panelden sil; adres zaten 404 veriyor.

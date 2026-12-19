@@ -45,10 +45,12 @@ console). Policies change — verify current requirements in Play Console.
 ## Web demo (portfolio)
 
 - ✅ Cinematic landing + live demo dataset on the web build (`app/index.web.tsx`)
-- ✅ Public demo alias **https://echo-map-seven.vercel.app** (returns 200)
-- ⬜ Keep **Vercel Deployment Protection** off for the production alias, or
-  visitors hit a 401 (raw `*-projects.vercel.app` deploy URLs are protected; the
-  clean alias is public)
+- ✅ Public demo **https://echomap.kutluhangil.dev**: nginx + Cloudflare Tunnel on
+  the home server (`deploy/`), published with `npm run deploy:web`. The page
+  must stay cross-origin isolated (COOP/COEP in `deploy/headers.conf`) or
+  SQLite on web cannot start.
+- ⬜ Put `EXPO_PUBLIC_MAPBOX_TOKEN` in `.env` before deploying, or the web map
+  shows its "needs a token" fallback
 
 ## Release track
 
