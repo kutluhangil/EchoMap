@@ -12,6 +12,8 @@
 <p><em>Capture the short ambient sounds of the places that matter and pin them where they happened.<br>
 Open the map years later, tap a glowing pin, and you are back in that moment. Not photos. Sound.</em></p>
 
+<p><a href="https://echomap.kutluhangil.dev"><strong>Try the web demo →</strong></a></p>
+
 <table>
   <tr>
     <td width="25%"><img src="store-assets/screenshots/01-map.png" alt="The sound map"></td>
@@ -29,14 +31,14 @@ Open the map years later, tap a glowing pin, and you are back in that moment. No
 
 A café's murmur, waves on the shore, a street musician, your child's laugh. Echo Map is built around one motif: **sound rings**. Every recording radiates concentric ember rings that pulse to the real amplitude of the audio, so the recorder, the player and the map pins all speak the same language. A cool world, a warm memory.
 
-| | |
-|---|---|
-| **One-tap recording** | Live, sound-reactive rings and a scrubbable waveform driven by real metering. |
-| **Geotagged pins** | Each echo is located automatically and dropped on a custom slate Mapbox map. |
-| **Opening globe** | A React Three Fiber globe on launch, lit by the places you have been. |
-| **Nostalgic timeline** | Echoes in reverse order, where "three years ago" does the emotional work. |
-| **Sound rings** | Skia-rendered rings shared by the recorder, the player and the pins. |
-| **Light and dark** | A considered theme system, automatic or manual. |
+|                        |                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| **One-tap recording**  | Live, sound-reactive rings and a scrubbable waveform driven by real metering. |
+| **Geotagged pins**     | Each echo is located automatically and dropped on a custom slate Mapbox map.  |
+| **Opening globe**      | A React Three Fiber globe on launch, lit by the places you have been.         |
+| **Nostalgic timeline** | Echoes in reverse order, where "three years ago" does the emotional work.     |
+| **Sound rings**        | Skia-rendered rings shared by the recorder, the player and the pins.          |
+| **Light and dark**     | A considered theme system, automatic or manual.                               |
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -57,15 +59,15 @@ flowchart LR
 
 ## Local first, cloud optional
 
-| Piece | Detail |
-|---|---|
-| **Recording** | Up to 60 seconds per echo, with live metering driving the rings and the waveform. |
-| **Storage** | Echoes live in SQLite through Drizzle; audio files and cached waveforms stay on the phone. |
-| **Backup without an account** | Export every echo as one zip (`echoes.json` plus the audio) through the share sheet. |
-| **Optional sync** | With Supabase configured, unsynced echoes push and newer ones pull, last write wins on `updated_at`; audio goes to a private per-user path. Deleting the account removes it all. |
-| **Languages** | English and Turkish, following the system or chosen by hand. |
-| **Errors** | Crash reporting is off unless a Sentry DSN is set. |
-| **Tests** | A Maestro smoke flow walks the app end to end. |
+| Piece                         | Detail                                                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Recording**                 | Up to 60 seconds per echo, with live metering driving the rings and the waveform.                                                                                                |
+| **Storage**                   | Echoes live in SQLite through Drizzle; audio files and cached waveforms stay on the phone.                                                                                       |
+| **Backup without an account** | Export every echo as one zip (`echoes.json` plus the audio) through the share sheet.                                                                                             |
+| **Optional sync**             | With Supabase configured, unsynced echoes push and newer ones pull, last write wins on `updated_at`; audio goes to a private per-user path. Deleting the account removes it all. |
+| **Languages**                 | English and Turkish, following the system or chosen by hand.                                                                                                                     |
+| **Errors**                    | Crash reporting is off unless a Sentry DSN is set.                                                                                                                               |
+| **Tests**                     | A Maestro smoke flow walks the app end to end.                                                                                                                                   |
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
