@@ -5,6 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { AppProviders } from '@/components/providers/AppProviders';
+import { useSkiaReady } from '@/lib/graphics/skia';
 import { palette } from '@/theme/colors';
 import { fontAssets } from '@/theme/fonts';
 
@@ -13,6 +14,7 @@ void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontAssets);
+  const skiaReady = useSkiaReady();
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -21,8 +23,9 @@ export default function RootLayout() {
     }
   }, [fontsLoaded, fontError]);
 
-  // Keep the splash up until fonts resolve (or fail — we still proceed then).
-  if (!fontsLoaded && !fontError) {
+  // Keep the splash up until fonts resolve (or fail — we still proceed then) and,
+  // on web, until Skia's wasm has loaded.
+  if ((!fontsLoaded && !fontError) || !skiaReady) {
     return null;
   }
 

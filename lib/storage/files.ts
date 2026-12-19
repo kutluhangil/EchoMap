@@ -1,4 +1,5 @@
 import * as FileSystem from 'expo-file-system/legacy';
+import { Platform } from 'react-native';
 
 /**
  * Audio file storage in the app sandbox. Recordings live under
@@ -33,6 +34,8 @@ export async function persistRecording(sourceUri: string, id: string): Promise<s
 }
 
 export async function deleteAudio(uri: string): Promise<void> {
+  // Web demo audio is an inline data URI; there is no file to remove.
+  if (Platform.OS === 'web') return;
   await FileSystem.deleteAsync(uri, { idempotent: true });
 }
 

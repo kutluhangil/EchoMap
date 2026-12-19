@@ -1,4 +1,5 @@
 import * as FileSystem from 'expo-file-system/legacy';
+import { Platform } from 'react-native';
 
 // React Native provides a global `btoa`; declare it so this stays typed.
 declare function btoa(data: string): string;
@@ -54,12 +55,16 @@ function bytesToBase64(bytes: Uint8Array): string {
   return btoa(binary);
 }
 
-/** Write a synth tone WAV into the echoes dir and return its path. */
+/**
+ * Write a synth tone WAV into the echoes dir and return its path. The web build
+ * has no file system, so there the tone travels inline as a data URI.
+ */
 export async function writeToneFile(id: string, freqHz: number, seconds = 2): Promise<string> {
+  const base64 = bytesToBase64(synthToneWav(freqHz, seconds));
+  if (Platform.OS === 'web') return `data:audio/wav;base64,${base64}`;
   const info = await FileSystem.getInfoAsync(DIR);
   if (!info.exists) await FileSystem.makeDirectoryAsync(DIR, { intermediates: true });
   const path = `${DIR}${id}.wav`;
-  const base64 = bytesToBase64(synthToneWav(freqHz, seconds));
   await FileSystem.writeAsStringAsync(path, base64, { encoding: FileSystem.EncodingType.Base64 });
   return path;
 }

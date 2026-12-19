@@ -1,23 +1,39 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { ActivityIndicator, Platform, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui/Text';
-import { db } from '@/lib/db/client';
+import { openDatabase } from '@/lib/db/client';
 import migrations from '@/lib/db/migrations/migrations';
 import { useEchoStore } from '@/store/useEchoStore';
 import { useTheme } from '@/theme/ThemeProvider';
 
+type Database = Awaited<ReturnType<typeof openDatabase>>;
+
 /**
- * Runs SQLite migrations before rendering the app and hydrates the echo store
- * once they succeed. Gating here guarantees every screen sees an up-to-date
- * schema and the initial set of echoes.
+ * Opens the local database, runs migrations, then renders the app and hydrates
+ * the echo store. Gating here guarantees every screen sees an up-to-date schema
+ * and the initial set of echoes.
  */
 export function DatabaseProvider({ children }: { children: ReactNode }) {
+  const [db, setDb] = useState<Database | null>(null);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    openDatabase().then(setDb, (e: unknown) =>
+      setError(e instanceof Error ? e : new Error(String(e))),
+    );
+  }, []);
+
+  if (error) return <Failure message={error.message} />;
+  if (!db) return <Loading />;
+  return <Migrated db={db}>{children}</Migrated>;
+}
+
+function Migrated({ db, children }: { db: Database; children: ReactNode }) {
   const { success, error } = useMigrations(db, migrations);
   const hydrate = useEchoStore((s) => s.hydrate);
   const seedDemo = useEchoStore((s) => s.seedDemo);
-  const { colors } = useTheme();
 
   useEffect(() => {
     if (!success) return;
@@ -31,25 +47,29 @@ export function DatabaseProvider({ children }: { children: ReactNode }) {
     }
   }, [success, hydrate, seedDemo]);
 
-  if (error) {
-    return (
-      <View style={[styles.center, { backgroundColor: colors.background }]}>
-        <Text variant="body" color="error" center>
-          {error.message}
-        </Text>
-      </View>
-    );
-  }
-
-  if (!success) {
-    return (
-      <View style={[styles.center, { backgroundColor: colors.background }]}>
-        <ActivityIndicator color={colors.accent} />
-      </View>
-    );
-  }
-
+  if (error) return <Failure message={error.message} />;
+  if (!success) return <Loading />;
   return <>{children}</>;
+}
+
+function Loading() {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.center, { backgroundColor: colors.background }]}>
+      <ActivityIndicator color={colors.accent} />
+    </View>
+  );
+}
+
+function Failure({ message }: { message: string }) {
+  const { colors } = useTheme();
+  return (
+    <View style={[styles.center, { backgroundColor: colors.background }]}>
+      <Text variant="body" color="error" center>
+        {message}
+      </Text>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
