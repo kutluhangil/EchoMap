@@ -30,3 +30,10 @@ services:
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 128m
+
+# The server's default address pools are used up; each project gets its own /28.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.200.8.0/28
