@@ -26,7 +26,7 @@ appId: com.kutluhangil.echomap
           text: 'Next'
           optional: true
 - tapOn:
-    text: 'Allow'
+    text: 'Allow & begin'
     optional: true
 - runFlow:
     when:
@@ -53,15 +53,18 @@ appId: com.kutluhangil.echomap
 - tapOn:
     text: 'Save this echo'
 
-# Timeline — the new echo should appear; open it.
+# Timeline — verify the new echo appears and open its detail screen.
 - tapOn:
     text: 'Timeline'
     optional: true
 - assertVisible:
-    text: 'ago'
+    text: 'Untitled echo'
+    optional: true
+- tapOn:
+    text: 'Untitled echo'
     optional: true
 
-# Detail — delete the echo to leave the app clean for the next run.
+# Detail — delete the echo and confirm to leave the app clean for the next run.
 - tapOn:
     text: 'Delete'
     optional: true
