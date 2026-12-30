@@ -39,7 +39,8 @@
     "needsToken": {
       "title": "The map needs a token",
       "description": "Add your Mapbox token to .env to see the map."
-    }
+    },
+    "recenter": "Recenter on my location"
   },
   "timeline": {
     "empty": {
@@ -61,6 +62,15 @@
     "about": "About",
     "privacyPolicy": "Privacy policy",
     "version": "Version",
+    "backup": {
+      "title": "Local backup",
+      "description": "Export all echoes and their audio as a single zip file — no account needed.",
+      "export": "Export echoes (ZIP)",
+      "exporting": "Exporting…",
+      "empty": "No echoes to export yet.",
+      "done": "Backup ready.",
+      "failed": "We couldn't export your echoes."
+    },
     "cloud": {
       "title": "Cloud backup",
       "description": "Optional. Sign in to back up your echoes and keep them in step across devices. Without an account, everything stays on this device.",
@@ -129,6 +139,8 @@
     "untitled": "Untitled echo"
   },
   "detail": {
+    "play": "Play",
+    "pause": "Pause",
     "deleteTitle": "Delete this echo?",
     "deleteMessage": "This recording will be gone for good.",
     "notFound": "This echo is gone.",

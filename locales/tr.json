@@ -39,7 +39,8 @@
     "needsToken": {
       "title": "Harita için anahtar gerekli",
       "description": "Haritayı görmek için .env dosyana Mapbox anahtarını ekle."
-    }
+    },
+    "recenter": "Konumuma odakla"
   },
   "timeline": {
     "empty": {
@@ -61,6 +62,15 @@
     "about": "Hakkında",
     "privacyPolicy": "Gizlilik politikası",
     "version": "Sürüm",
+    "backup": {
+      "title": "Yerel yedek",
+      "description": "Tüm yankılarını ve ses dosyalarını tek bir zip dosyası olarak dışa aktar — hesap gerekmez.",
+      "export": "Yankıları dışa aktar (ZIP)",
+      "exporting": "Dışa aktarılıyor…",
+      "empty": "Dışa aktarılacak yankı yok.",
+      "done": "Yedek hazır.",
+      "failed": "Yankılar dışa aktarılamadı."
+    },
     "cloud": {
       "title": "Bulut yedeği",
       "description": "İsteğe bağlı. Giriş yaparsan yankıların yedeklenir ve cihazların arasında eşit kalır. Hesap olmadan her şey bu cihazda kalır.",
@@ -129,6 +139,8 @@
     "untitled": "İsimsiz yankı"
   },
   "detail": {
+    "play": "Oynat",
+    "pause": "Duraklat",
     "deleteTitle": "Bu yankı silinsin mi?",
     "deleteMessage": "Bu kayıt kalıcı olarak silinecek.",
     "notFound": "Bu yankı yok.",

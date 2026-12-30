@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import Constants from 'expo-constants';
-import { ExternalLink } from 'lucide-react-native';
+import { Download, ExternalLink } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Linking, ScrollView } from 'react-native';
+import { Linking, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CloudSection } from '@/components/settings/CloudSection';
@@ -11,13 +12,17 @@ import {
   SettingsSection,
   settingsStyles,
 } from '@/components/settings/SettingsSection';
-import { Pressable, Segmented, Text, type SegmentedOption } from '@/components/ui';
+import { Button, Pressable, Segmented, Text, type SegmentedOption } from '@/components/ui';
 import { links } from '@/lib/links';
+import { report } from '@/lib/observability/report';
+import { exportEchoes } from '@/lib/storage/export';
+import { useEchoStore } from '@/store/useEchoStore';
 import {
   useSettingsStore,
   type LanguagePreference,
   type ThemePreference,
 } from '@/store/useSettingsStore';
+import { toast } from '@/store/useToastStore';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /**
@@ -33,6 +38,26 @@ export default function SettingsScreen() {
   const language = useSettingsStore((s) => s.language);
   const setTheme = useSettingsStore((s) => s.setTheme);
   const setLanguage = useSettingsStore((s) => s.setLanguage);
+  const echoCount = useEchoStore((s) => s.echoes.length);
+  const [exporting, setExporting] = useState(false);
+
+  const handleExport = async () => {
+    if (echoCount === 0) {
+      toast.info(t('settings.backup.empty'));
+      return;
+    }
+    setExporting(true);
+    try {
+      const count = await exportEchoes({ dialogTitle: t('settings.backup.export') });
+      if (count > 0) toast.success(t('settings.backup.done'));
+      else toast.info(t('settings.backup.empty'));
+    } catch (error) {
+      report(error, { scope: 'exportEchoes' });
+      toast.error(t('settings.backup.failed'));
+    } finally {
+      setExporting(false);
+    }
+  };
 
   const themeOptions: SegmentedOption<ThemePreference>[] = [
     { value: 'system', label: t('settings.themeSystem') },
@@ -75,6 +100,23 @@ export default function SettingsScreen() {
             accessibilityLabel={t('settings.language')}
           />
         </SettingsField>
+      </SettingsSection>
+
+      <SettingsSection title={t('settings.backup.title')}>
+        <View style={{ gap: space.md }}>
+          <Text variant="caption" color="textMuted">
+            {t('settings.backup.description')}
+          </Text>
+          <Button
+            label={exporting ? t('settings.backup.exporting') : t('settings.backup.export')}
+            variant="secondary"
+            icon={<Download color={colors.text} size={16} strokeWidth={1.5} />}
+            onPress={() => void handleExport()}
+            loading={exporting}
+            disabled={echoCount === 0}
+            fullWidth
+          />
+        </View>
       </SettingsSection>
 
       <CloudSection />
