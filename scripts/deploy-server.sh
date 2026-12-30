@@ -9,7 +9,6 @@ site=https://echomap.kutluhangil.dev
 [[ -f $repo/deploy/tunnel.env ]] || { echo "deploy/tunnel.env missing" >&2; exit 1; }
 
 cd "$repo"
-grep -qs '^EXPO_PUBLIC_MAPBOX_TOKEN=.' .env || echo "warning: no Mapbox token in .env, the web map will show its fallback" >&2
 
 npm ci --no-audit --no-fund
 npx patch-package

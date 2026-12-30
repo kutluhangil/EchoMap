@@ -1,8 +1,10 @@
+import { Platform } from 'react-native';
+
 import { palette } from '@/theme/colors';
 
-/** Public Mapbox access token (pk...). Empty until the user configures .env. */
+/** Public Mapbox access token (pk...). Native uses Mapbox; web uses token-free MapLibre. */
 export const MAPBOX_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_TOKEN ?? '';
-export const isMapConfigured = MAPBOX_TOKEN.length > 0;
+export const isMapConfigured = Platform.OS === 'web' || MAPBOX_TOKEN.length > 0;
 
 /**
  * Web fallback. The web MapView only takes a style URL, so it keeps Mapbox's
