@@ -13,7 +13,8 @@ const config: ExpoConfig = {
   name: 'Echo Map',
   slug: 'echo-map',
   version: '1.0.0',
-  description: 'A sound map of your life — record ambient sounds, pin them to a place, and hear them again years later.',
+  description:
+    'A sound map of your life — record ambient sounds, pin them to a place, and hear them again years later.',
   orientation: 'portrait',
   scheme: 'echomap',
   userInterfaceStyle: 'automatic',
@@ -60,13 +61,8 @@ const config: ExpoConfig = {
         isAndroidBackgroundLocationEnabled: false,
       },
     ],
-    [
-      '@rnmapbox/maps',
-      {
-        // Secret download token used only by EAS Build to fetch the native SDK.
-        RNMapboxMapsDownloadToken: process.env.MAPBOX_DOWNLOAD_TOKEN ?? '',
-      },
-    ],
+    // Native SDK download uses RNMAPBOX_MAPS_DOWNLOAD_TOKEN from the build env.
+    '@rnmapbox/maps',
     [
       'expo-splash-screen',
       {

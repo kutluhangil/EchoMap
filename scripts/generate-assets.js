@@ -64,7 +64,6 @@ async function render(svg, out, width, height) {
     .resize(width, height ?? width)
     .png()
     .toFile(out);
-  // eslint-disable-next-line no-console
   console.log('wrote', path.relative(process.cwd(), out));
 }
 

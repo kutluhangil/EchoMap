@@ -1,9 +1,11 @@
 import * as Localization from 'expo-localization';
-import i18n from 'i18next';
+import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import en from '@/locales/en.json';
 import tr from '@/locales/tr.json';
+
+const i18n = createInstance();
 
 export const supportedLanguages = ['en', 'tr'] as const;
 export type Language = (typeof supportedLanguages)[number];

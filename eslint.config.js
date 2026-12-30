@@ -23,8 +23,8 @@ module.exports = defineConfig([
     },
   },
   {
-    // Build scripts run under plain Node (CommonJS), not the app runtime.
-    files: ['scripts/**/*.js'],
+    // Build scripts and root config files run under plain Node (CommonJS).
+    files: ['scripts/**/*.js', '*.config.js'],
     languageOptions: {
       globals: {
         require: 'readonly',
@@ -38,6 +38,6 @@ module.exports = defineConfig([
     },
   },
   {
-    ignores: ['dist/*', '.expo/*', 'node_modules/*', 'lib/db/migrations/*'],
+    ignores: ['dist/*', '.expo/*', 'node_modules/*', 'lib/db/migrations/*', 'supabase/functions/*'],
   },
 ]);
