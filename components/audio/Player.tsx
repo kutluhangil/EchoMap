@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Pause, Play } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSharedValue, withTiming } from 'react-native-reanimated';
 
@@ -24,6 +25,7 @@ interface PlayerProps {
  * waveform that doubles as a seek bar.
  */
 export function Player({ uri, waveform, durationMs }: PlayerProps) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
   const player = useAudioPlayer(audioSource(uri));
   const status = useAudioPlayerStatus(player);
@@ -63,7 +65,7 @@ export function Player({ uri, waveform, durationMs }: PlayerProps) {
         <Pressable
           onPress={toggle}
           accessibilityRole="button"
-          accessibilityLabel={status.playing ? 'Pause' : 'Play'}
+          accessibilityLabel={status.playing ? t('detail.pause') : t('detail.play')}
           style={styles.button}
         >
           {status.playing ? (

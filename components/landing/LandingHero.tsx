@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Linking, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { GlobeScene } from '@/components/globe/GlobeScene';
 import { PulseRing } from '@/components/motion/PulseRing';
@@ -22,6 +23,7 @@ const FALLBACK_FOCUS = { lat: 39, lng: 35 };
 export function LandingHero() {
   const { t } = useTranslation();
   const { width, height } = useWindowDimensions();
+  const reduced = useReducedMotion();
   const echoes = useEchoStore((s) => s.echoes);
   const seedDemo = useEchoStore((s) => s.seedDemo);
 
@@ -56,7 +58,7 @@ export function LandingHero() {
           echoes={points}
           focusLat={focus.lat}
           focusLng={focus.lng}
-          reducedMotion={false}
+          reducedMotion={reduced}
           mode="idle"
           landColor={palette.mapLand}
           rimColor={palette.signal}
@@ -96,7 +98,7 @@ export function LandingHero() {
           </View>
 
           <View style={styles.footerRing}>
-            <PulseRing size={64} count={2} intensity={0.22} />
+            <PulseRing size={64} count={2} intensity={0.22} animate={!reduced} />
           </View>
         </View>
       </ScrollView>

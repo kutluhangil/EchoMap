@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react';
-import * as FileSystem from 'expo-file-system/legacy';
 import { router } from 'expo-router';
 import { MapPin, X } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +11,7 @@ import { Button, Field, Pressable, Text } from '@/components/ui';
 import { getCurrentCoordinates, type Coordinates } from '@/lib/location/geo';
 import { reverseGeocode } from '@/lib/location/reverse-geocode';
 import { report } from '@/lib/observability/report';
+import { deleteAudio } from '@/lib/storage/files';
 import { haptics } from '@/lib/utils/haptics';
 import { useEchoStore } from '@/store/useEchoStore';
 import { toast } from '@/store/useToastStore';
@@ -60,7 +60,7 @@ export default function NewEcho() {
 
   const discard = useCallback(async () => {
     if (recording) {
-      await FileSystem.deleteAsync(recording.uri, { idempotent: true });
+      await deleteAudio(recording.uri);
     }
     router.back();
   }, [recording]);

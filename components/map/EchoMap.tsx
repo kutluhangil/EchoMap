@@ -28,9 +28,10 @@ interface EchoMapProps {
  */
 export function EchoMap({ onSelectEcho }: EchoMapProps) {
   const echoes = useEchoStore((s) => s.echoes);
+  const mapRef = useRef<MapView>(null);
   const cameraRef = useRef<Camera>(null);
   const insets = useSafeAreaInsets();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Labels follow the app language; the slate style is cached per language.
   const styleProps =
     Platform.OS === 'web'
@@ -92,10 +93,11 @@ export function EchoMap({ onSelectEcho }: EchoMapProps) {
     [onSelectEcho],
   );
 
-  const handleClusterPress = useCallback((coordinates: [number, number]) => {
+  const handleClusterPress = useCallback(async (coordinates: [number, number]) => {
+    const currentZoom = (await mapRef.current?.getZoom().catch(() => null)) ?? DEFAULT_ZOOM;
     cameraRef.current?.setCamera({
       centerCoordinate: coordinates,
-      zoomLevel: DEFAULT_ZOOM + 2.5,
+      zoomLevel: Math.min(16, currentZoom + 2),
       animationDuration: 600,
     });
   }, []);
@@ -103,6 +105,7 @@ export function EchoMap({ onSelectEcho }: EchoMapProps) {
   return (
     <View style={styles.fill}>
       <MapView
+        ref={mapRef}
         style={styles.fill}
         {...styleProps}
         scaleBarEnabled={false}
@@ -117,7 +120,7 @@ export function EchoMap({ onSelectEcho }: EchoMapProps) {
         <PinCluster
           echoes={located}
           onPressEcho={handleEchoPress}
-          onPressCluster={handleClusterPress}
+          onPressCluster={(coords) => void handleClusterPress(coords)}
         />
         {selected ? (
           <MarkerView
@@ -133,7 +136,7 @@ export function EchoMap({ onSelectEcho }: EchoMapProps) {
       <Pressable
         onPress={recenter}
         accessibilityRole="button"
-        accessibilityLabel="Recenter on my location"
+        accessibilityLabel={t('map.recenter')}
         hitSlop={8}
         style={[styles.recenter, { bottom: insets.bottom + 24 }]}
       >

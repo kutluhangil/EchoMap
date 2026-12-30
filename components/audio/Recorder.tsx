@@ -10,11 +10,14 @@ import { Pressable, Text } from '@/components/ui';
 import { WaveformSampler, meteringToAmplitude } from '@/lib/audio/amplitude';
 import {
   MAX_RECORDING_MS,
+  configureForPlayback,
   configureForRecording,
   recordingOptions,
   requestMicrophonePermission,
 } from '@/lib/audio/recorder';
+import { report } from '@/lib/observability/report';
 import { formatDuration } from '@/lib/utils/format';
+import { toast } from '@/store/useToastStore';
 import { palette } from '@/theme/colors';
 import { AmplitudeRings } from './AmplitudeRings';
 
@@ -44,21 +47,46 @@ export function Recorder({ onComplete, onPermissionDenied }: RecorderProps) {
   const amplitude = useSharedValue(0);
   const samplerRef = useRef(new WaveformSampler());
   const completedRef = useRef(false);
+  const recordingRef = useRef(false);
 
   const isRecording = recorderState.isRecording;
+
+  useEffect(() => {
+    recordingRef.current = isRecording;
+  }, [isRecording]);
+
+  // Release the microphone and restore playback routing if the user backs out mid-recording.
+  useEffect(() => {
+    return () => {
+      if (!recordingRef.current) return;
+      completedRef.current = true;
+      void recorder
+        .stop()
+        .catch(() => {})
+        .finally(() => void configureForPlayback());
+    };
+  }, [recorder]);
 
   const stop = useCallback(async () => {
     if (completedRef.current) return;
     completedRef.current = true;
     const durationMs = recorderState.durationMillis;
     const waveform = samplerRef.current.toBars();
-    await recorder.stop();
+    try {
+      await recorder.stop();
+    } catch (error) {
+      report(error, { scope: 'recorder.stop' });
+      toast.error(t('errors.generic'));
+      return;
+    } finally {
+      await configureForPlayback().catch(() => {});
+    }
     amplitude.value = withTiming(0, { duration: 200 });
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     if (recorder.uri) {
       onComplete({ uri: recorder.uri, durationMs, waveform });
     }
-  }, [recorder, recorderState.durationMillis, amplitude, onComplete]);
+  }, [recorder, recorderState.durationMillis, amplitude, onComplete, t]);
 
   const start = useCallback(async () => {
     const granted = await requestMicrophonePermission();
@@ -66,13 +94,18 @@ export function Recorder({ onComplete, onPermissionDenied }: RecorderProps) {
       onPermissionDenied?.();
       return;
     }
-    await configureForRecording();
-    samplerRef.current = new WaveformSampler();
-    completedRef.current = false;
-    await recorder.prepareToRecordAsync();
-    recorder.record();
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-  }, [recorder, onPermissionDenied]);
+    try {
+      await configureForRecording();
+      samplerRef.current = new WaveformSampler();
+      completedRef.current = false;
+      await recorder.prepareToRecordAsync();
+      recorder.record();
+      void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    } catch (error) {
+      report(error, { scope: 'recorder.start' });
+      toast.error(t('errors.generic'));
+    }
+  }, [recorder, onPermissionDenied, t]);
 
   // Feed live metering into the rings and sampler; auto-stop at the max length.
   useEffect(() => {

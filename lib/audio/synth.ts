@@ -1,8 +1,7 @@
 import * as FileSystem from 'expo-file-system/legacy';
 import { Platform } from 'react-native';
 
-// React Native provides a global `btoa`; declare it so this stays typed.
-declare function btoa(data: string): string;
+import { bytesToBase64 } from '@/lib/utils/base64';
 
 const SAMPLE_RATE = 8000;
 const DOCUMENT_DIR = FileSystem.documentDirectory ?? '';
@@ -44,15 +43,6 @@ export function synthToneWav(freqHz: number, seconds: number): Uint8Array {
     view.setInt16(44 + i * 2, sample * 0x7fff, true);
   }
   return new Uint8Array(buffer);
-}
-
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunk) {
-    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
-  }
-  return btoa(binary);
 }
 
 /**
