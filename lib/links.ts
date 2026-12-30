@@ -1,5 +1,5 @@
-/** Public pages the app links out to. The policy is served from `docs/` via GitHub Pages. */
+/** Public pages the app links out to. */
 export const links = {
-  privacyPolicy: 'https://kutluhangil.github.io/EchoMap/privacy-policy',
+  privacyPolicy: 'https://echomap.kutluhangil.dev/privacy-policy',
   source: 'https://github.com/kutluhangil/EchoMap',
 } as const;

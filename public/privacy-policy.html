@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Echo Map</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #171a1f;
+        --surface: #1f242c;
+        --border: #2c333f;
+        --text: #e9ebe8;
+        --muted: #9aa3ad;
+        --accent: #e08a3c;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.65;
+        padding: 40px 20px 80px;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin-top: 32px;
+        font-size: 1.25rem;
+        color: var(--text);
+      }
+      h3 {
+        margin-top: 20px;
+        font-size: 1.05rem;
+        color: var(--accent);
+      }
+      p,
+      li {
+        color: var(--muted);
+      }
+      strong {
+        color: var(--text);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px 22px;
+        margin: 20px 0;
+      }
+      .meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 40px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Privacy Policy — Echo Map</h1>
+        <p class="meta">
+          Last updated: 30 December 2026 · Contact:
+          <a href="mailto:destek@kutluhangil.dev">destek@kutluhangil.dev</a> ·
+          <a href="/">Back to Echo Map</a>
+        </p>
+      </header>
+
+      <p>
+        Echo Map ("the app", "we") lets you record short ambient sounds, tag them to the place they
+        happened, and listen to them again later. Echo Map is <strong>local-first</strong>: by
+        default everything stays on your device and no account is required.
+      </p>
+
+      <div class="card">
+        <strong>Summary</strong>
+        <ul>
+          <li>Your recordings and their locations are stored <strong>on your device</strong>.</li>
+          <li>
+            We do <strong>not</strong> sell or share your personal data with third parties for
+            advertising.
+          </li>
+          <li>
+            Location is used <strong>only while you are recording</strong>, never in the background.
+          </li>
+          <li>
+            Cloud backup is <strong>optional and off by default</strong>. It only runs if you
+            explicitly turn it on.
+          </li>
+        </ul>
+      </div>
+
+      <h2>Information we handle</h2>
+      <h3>1. Audio recordings</h3>
+      <p>
+        When you choose to record, the app captures audio through your device's microphone and saves
+        it as a file in the app's private storage. Recordings are created only when you actively
+        start one.
+      </p>
+
+      <h3>2. Location</h3>
+      <p>
+        When you save a recording, the app reads your <strong>current location</strong> (foreground
+        only) to tag the recording so you can find it on the map. Coordinates may be converted into
+        a place name using your device's built-in geocoder. Location is optional and never accessed
+        in the background.
+      </p>
+
+      <h3>3. Account information (optional cloud backup only)</h3>
+      <p>
+        Only if you enable optional cloud backup do you sign in with an email address. We store your
+        account identifier together with your synced recordings.
+      </p>
+
+      <h2>Storage, processing &amp; sharing</h2>
+      <ul>
+        <li>
+          <strong>On device (default):</strong> recordings, waveforms, and metadata stay in the
+          app's private storage.
+        </li>
+        <li>
+          <strong>Map rendering:</strong> map tiles are requested from <strong>Mapbox</strong> for
+          the map area you view.
+        </li>
+        <li>
+          <strong>Cloud backup (optional):</strong> synced over HTTPS/TLS to
+          <strong>Supabase</strong> inside a private, access-controlled per-user space.
+        </li>
+        <li>
+          <strong>Sharing:</strong> we do not sell your personal data. When you tap Share or Export,
+          you choose where the file goes through your device's share sheet.
+        </li>
+      </ul>
+
+      <h2>Data retention &amp; deletion</h2>
+      <ul>
+        <li>Delete any recording inside the app at any time.</li>
+        <li>Uninstalling the app removes all locally stored recordings and settings.</li>
+        <li>Export all echoes as a ZIP archive at any time from Settings.</li>
+        <li>
+          If cloud backup is enabled, delete your cloud account and all synced data from
+          <strong>Settings → Cloud backup → Delete account</strong>, or email
+          <a href="mailto:destek@kutluhangil.dev">destek@kutluhangil.dev</a>.
+        </li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>
+        Echo Map is not directed to children under 13 and we do not knowingly collect data from
+        them.
+      </p>
+
+      <hr />
+
+      <h2>Türkçe Özet — Gizlilik Politikası</h2>
+      <p>
+        Echo Map önce-cihaz çalışan bir ses haritası uygulamasıdır. Kayıtların, konum etiketlerin ve
+        notların varsayılan olarak yalnızca kendi cihazında saklanır; hesap gerekmez. Konum yalnız
+        kayıt sırasında (ön planda) istenir, arka planda asla okunmaz. Verilerin reklam amacıyla
+        satılmaz veya paylaşılmaz. İstediğin zaman Ayarlar'dan tüm kayıtlarını ZIP olarak dışa
+        aktarabilir, tek tek silebilir veya isteğe bağlı bulut yedeği açtıysan bulut hesabını kalıcı
+        olarak silebilirsin.
+      </p>
+      <p>
+        İletişim ve veri silme talepleri için:
+        <a href="mailto:destek@kutluhangil.dev">destek@kutluhangil.dev</a>
+      </p>
+    </main>
+  </body>
+</html>

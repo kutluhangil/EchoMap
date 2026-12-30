@@ -16,12 +16,12 @@ the current Play requirements before submitting; policies change.
 
 ## Data types
 
-| Data type | Collected | Shared | Purpose | Optional? |
-|---|---|---|---|---|
-| **Audio (voice/sound recordings)** | Yes | No | App functionality (the core feature) | Required to use the app |
-| **Approximate/precise location** | Yes | No | App functionality (geotag recordings) | Required to save a recording; foreground only |
-| **Email address** | Only if cloud backup enabled | No | Account management | Optional |
-| **App activity / other** | No | No | — | — |
+| Data type                          | Collected                    | Shared | Purpose                               | Optional?                                     |
+| ---------------------------------- | ---------------------------- | ------ | ------------------------------------- | --------------------------------------------- |
+| **Audio (voice/sound recordings)** | Yes                          | No     | App functionality (the core feature)  | Required to use the app                       |
+| **Approximate/precise location**   | Yes                          | No     | App functionality (geotag recordings) | Required to save a recording; foreground only |
+| **Email address**                  | Only if cloud backup enabled | No     | Account management                    | Optional                                      |
+| **App activity / other**           | No                           | No     | —                                     | —                                             |
 
 > The map provider (Mapbox) receives map-tile requests to render the map. The
 > backup provider (Supabase) receives recordings/metadata only if the user

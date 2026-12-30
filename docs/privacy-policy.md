@@ -1,14 +1,13 @@
 # Privacy Policy — Echo Map
 
-**Last updated: 10 June 2026**
+**Last updated: 30 December 2026**
 
 Echo Map ("the app", "we") lets you record short ambient sounds, tag them to the
 place they happened, and listen to them again later. This policy explains what
 data the app handles and how. Echo Map is **local-first**: by default everything
 stays on your device and no account is required.
 
-> Replace the contact email and hosting URL below before publishing.
-> Contact: **echomap.privacy@example.com**
+Contact: **destek@kutluhangil.dev**
 
 ## Summary
 
@@ -22,11 +21,13 @@ stays on your device and no account is required.
 ## Information we handle
 
 ### 1. Audio recordings
+
 When you choose to record, the app captures audio through your device's
 microphone and saves it as a file on your device. Recordings are created only
 when you actively start one. They are stored in the app's private storage.
 
 ### 2. Location
+
 When you save a recording, the app reads your **current location** (foreground
 only) to tag the recording so you can find it on the map. The app may convert
 those coordinates into a place name using your device's built-in geocoder.
@@ -34,6 +35,7 @@ Location is requested only at the moment of saving and is **never accessed in th
 background**.
 
 ### 3. Account information (optional cloud backup only)
+
 If — and only if — you enable optional cloud backup, you create an account using
 an email address (or a supported sign-in provider). We then store your account
 identifier together with your synced recordings.
@@ -62,6 +64,7 @@ We do not use your data for advertising or profiling.
 ## Sharing
 
 We do not sell your personal data. We do not share it with third parties except:
+
 - service providers that operate the app's features on our behalf (e.g. the map
   provider and, if you enable it, the cloud backup provider); and
 - where required by law.
@@ -107,4 +110,4 @@ We may update this policy. Material changes will be reflected by updating the
 
 ## Contact
 
-Questions about this policy: **echomap.privacy@example.com**
+Questions about this policy: **destek@kutluhangil.dev**

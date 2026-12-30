@@ -24,15 +24,14 @@ console). Policies change — verify current requirements in Play Console.
 
 ## Policy
 
-- ✅ Privacy policy written (`docs/privacy-policy.md`) — fill contact email
-- ⬜ **Host** the privacy policy at a public URL (e.g. GitHub Pages) and paste the
-  URL into Play Console
+- ✅ Privacy policy written (`docs/privacy-policy.md`, contact `destek@kutluhangil.dev`)
+- ✅ Privacy policy static page ready (`public/privacy-policy.html` → `https://echomap.kutluhangil.dev/privacy-policy`, linked in `lib/links.ts`)
 - ✅ Data Safety mapping (`docs/data-safety.md`) — use it to fill the form
+- ✅ Local ZIP backup wired in Settings (`lib/storage/export.ts`)
+- ✅ Cloud account deletion Edge Function in repo (`supabase/functions/delete-account/index.ts`)
 - ⬜ Complete the **Data Safety** form in Play Console
 - ⬜ Complete the **content rating** questionnaire (likely Everyone)
 - ⬜ Set **target audience** to not children (avoid Families policy)
-- ⬜ Account & data **deletion** path is required if you enable cloud backup
-  (the app provides in-app deletion; also offer a web/email route)
 
 ## Quality
 
@@ -40,6 +39,7 @@ console). Policies change — verify current requirements in Play Console.
 - ✅ Lazy-loaded heavy modules (globe/map), reduce-motion support
 - ✅ Errors surfaced to the user via toasts + a `report()` seam (`lib/observability/report.ts`)
 - ✅ Native smoke flow (`.maestro/smoke.yaml`) — `maestro test .maestro/smoke.yaml`
+- ✅ Unit tests (`npm test`) covering formatting, audio metering/waveform, base64, timeouts, globe geo, and TR/EN locale parity
 - ⬜ Verify crash-free / no ANR on a physical device before rollout
 
 ## Web demo (portfolio)
