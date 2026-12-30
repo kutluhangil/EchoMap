@@ -5,7 +5,7 @@ console). Policies change — verify current requirements in Play Console.
 
 ## Build & config
 
-- ✅ Managed Expo app, production EAS profile builds an **AAB** (`eas.json`)
+- ✅ Managed Expo app, linked to EAS `@kutluhangil/echo-map`, production profile builds an **AAB** (`eas.json`)
 - ✅ Bundle id / package: `com.kutluhangil.echomap`
 - ✅ Permissions: `RECORD_AUDIO`, foreground `ACCESS_FINE/COARSE_LOCATION`; **no**
   background location
@@ -16,7 +16,7 @@ console). Policies change — verify current requirements in Play Console.
 
 ## Store assets
 
-- ✅ App icon (`assets/images/icon.png`, 1024²) + adaptive foreground/monochrome
+- ✅ App icon (`assets/images/icon.png` 1024² + `store-assets/icon-512.png` 512²) + adaptive foreground/monochrome
 - ✅ Feature graphic 1024×500 (`store-assets/feature-graphic.png`)
 - ✅ Listing copy TR + EN (`store-assets/listing-copy.md`)
 - ⬜ Phone screenshots — retake on a clean release build, ≥2 (ideally 4–8), TR+EN
@@ -49,8 +49,7 @@ console). Policies change — verify current requirements in Play Console.
   the home server (`deploy/`), published with `npm run deploy:web`. The page
   must stay cross-origin isolated (COOP/COEP in `deploy/headers.conf`) or
   SQLite on web cannot start.
-- ⬜ Put `EXPO_PUBLIC_MAPBOX_TOKEN` in `.env` before deploying, or the web map
-  shows its "needs a token" fallback
+- ✅ Token-free web map via MapLibre GL + OpenFreeMap dark tiles (`components/map/EchoMap.web.tsx`) — works out of the box without a Mapbox token
 
 ## Release track
 

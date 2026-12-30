@@ -73,6 +73,7 @@ async function render(svg, out, width, height) {
   fs.mkdirSync(store, { recursive: true });
 
   await render(iconSvg(), path.join(images, 'icon.png'), 1024);
+  await render(iconSvg(), path.join(store, 'icon-512.png'), 512);
   await render(ringsSvg(EMBER), path.join(images, 'android-icon-foreground.png'), 1024);
   await render(ringsSvg('#FFFFFF'), path.join(images, 'android-icon-monochrome.png'), 1024);
   await render(solidSvg(INK), path.join(images, 'android-icon-background.png'), 1024);

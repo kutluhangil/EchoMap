@@ -12,6 +12,7 @@ import type { ExpoConfig } from 'expo/config';
 const config: ExpoConfig = {
   name: 'Echo Map',
   slug: 'echo-map',
+  owner: 'kutluhangil',
   version: '1.0.0',
   description:
     'A sound map of your life — record ambient sounds, pin them to a place, and hear them again years later.',
@@ -75,6 +76,11 @@ const config: ExpoConfig = {
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
+  },
+  extra: {
+    eas: {
+      projectId: '7e24da34-f700-4f72-b9b1-480651c2c099',
+    },
   },
 };
 

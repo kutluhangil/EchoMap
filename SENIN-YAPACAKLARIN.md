@@ -1,80 +1,52 @@
-# Echo Map — Kalan Yayın Adımları
+# Echo Map — Yayın Durumu
 
-Uygulama kodu, tasarımı, sesi, haritası, 3B dünyası, yerel ZIP yedeği, gizlilik
-sayfası ve mağaza metinleri **hazır**. Aşağıda yalnızca dış hesap/anahtar/konsol
-gerektiren kalan adımlar listelenir.
+Uygulama kodu, tasarımı, sesi, haritası, 3B dünyası, yerel ZIP yedeği, canlı
+web demosu (anahtarsız MapLibre haritasıyla), gizlilik sayfası, EAS projesi ve
+mağaza metin/ikonları **hazır**.
 
-**[✅ BİTTİ]** = tamamlandı · **[⬜ KALDI]** = sırada
+**[✅ BİTTİ]** = tamamlandı · **[⬜ KALDI]** = yalnız oturum/anahtar gerektiren adım
 
 ---
 
-## 1. Mapbox anahtarları ve canlı web demosu [⬜ KALDI]
+## 1. Canlı web demosu ve gizlilik sayfası [✅ BİTTİ]
 
-- `.env` dosyasını oluştur (`cp .env.example .env`) ve iki Mapbox anahtarını ekle:
-  - `EXPO_PUBLIC_MAPBOX_TOKEN=pk....` (harita için, istemciye gider)
-  - `RNMAPBOX_MAPS_DOWNLOAD_TOKEN=sk....` (yalnız native / EAS build için)
-- Canlı web demosunu haritalı olarak güncelle:
-  ```bash
-  npm run deploy:web
-  ```
-- EAS bulut build'i için secret anahtarı ekle:
-  ```bash
-  npx eas secret:create --name RNMAPBOX_MAPS_DOWNLOAD_TOKEN --value sk.SENIN_SECRET --type string
-  ```
+- Canlı web demosu: `https://echomap.kutluhangil.dev` (MapLibre + OpenFreeMap
+  koyu slate harita, anahtar gerektirmez).
+- Gizlilik politikası: `https://echomap.kutluhangil.dev/privacy-policy`
+  (`destek@kutluhangil.dev`).
+- Eski Vercel projesi (`echo-map-seven`) artık mevcut değil (temizlenmiş).
 
-## 2. Gizlilik politikası [✅ BİTTİ]
+## 2. EAS projesi ve mağaza varlıkları [✅ BİTTİ]
 
-- `docs/privacy-policy.md` ve `public/privacy-policy.html` dosyaları
-  `destek@kutluhangil.dev` iletişim adresiyle güncellendi.
-- Uygulama içi bağlantı `https://echomap.kutluhangil.dev/privacy-policy` olarak
-  ayarlandı (`npm run deploy:web` ile yayına çıkar).
+- EAS projesi oluşturuldu ve `app.config.ts` içine bağlandı:
+  `@kutluhangil/echo-map` (`7e24da34-f700-4f72-b9b1-480651c2c099`).
+- Mağaza ikonu (`store-assets/icon-512.png`, 512×512), feature graphic
+  (`store-assets/feature-graphic.png`, 1024×500) ve TR/EN mağaza metinleri
+  (`store-assets/listing-copy.md`) hazır; kopyaları
+  `Downloads/Mobile Applications/EchoMap/` klasöründe.
 
-## 3. Eski Vercel projesini temizle [⬜ KALDI]
+## 3. Native derleme için Mapbox anahtarları [⬜ KALDI — Mapbox oturumu gerekli]
 
-- Eski `echo-map-seven` Vercel projesi panelden silinebilir (web demosu artık
-  ev sunucusunda `https://echomap.kutluhangil.dev` adresinde çalışıyor).
+Web demosu artık Mapbox anahtarı istemiyor; yalnızca **native Android/iOS AAB**
+derlemesi (`@rnmapbox/maps`) Mapbox hesabı gerektirir:
 
-## 4. (Opsiyonel) Supabase bulut yedekleme [⬜ İSTEĞE BAĞLI]
-
-Uygulama hesap olmadan tam çalışır (Ayarlar'da yerel ZIP dışa aktarma da var).
-Bulut senkron açmak istersen:
-
-1. Supabase SQL Editor'da `docs/supabase-setup.sql` dosyasını çalıştır.
-2. `.env` dosyasına `EXPO_PUBLIC_SUPABASE_URL` ve `EXPO_PUBLIC_SUPABASE_ANON_KEY` ekle.
-3. Hesap silme Edge Function'ını yayınla:
+1. `console.mapbox.com` hesabına giriş yap.
+2. Public (`pk...`) ve `DOWNLOADS:READ` izinli secret (`sk...`) token'ı `.env`
+   dosyasına koy (`cp .env.example .env`) ve EAS secret'a ekle:
    ```bash
-   supabase functions deploy delete-account
+   eas env:create --name RNMAPBOX_MAPS_DOWNLOAD_TOKEN --value sk.SENIN_SECRET --scope project --visibility secret --environment production
+   eas env:create --name EXPO_PUBLIC_MAPBOX_TOKEN --value pk.SENIN_PUBLIC --scope project --visibility plaintext --environment production
    ```
-   (Kod `supabase/functions/delete-account/index.ts` içinde hazır.)
-
-## 5. EAS init ve Production AAB derleme [⬜ KALDI]
-
-1. `npx eas login` (giriş yapılmadıysa)
-2. `npx eas init` (Expo proje ID'sini bağlar)
 3. Production AAB üret:
    ```bash
-   npx eas build --platform android --profile production
+   eas build --platform android --profile production
    ```
-   (Alternatif yerel derleme: `JAVA_HOME=/opt/homebrew/opt/openjdk@21 npx expo run:android`)
 
-## 6. Google Play Console yayını [⬜ KALDI]
+## 4. Google Play Console yayını [⬜ KALDI — AAB ve sözleşme onayı]
 
-Aktif Google Play Developer hesabın hazır. Kalan konsol adımları:
-
-1. **Create app** → Ad: **Echo Map**, ücretsiz uygulama, **Play App Signing** açık.
-2. **Gizlilik politikası URL'i:** `https://echomap.kutluhangil.dev/privacy-policy`
-3. **Data Safety:** `docs/data-safety.md` tablosuna göre doldur.
-4. **İçerik derecelendirmesi & hedef kitle:** Everyone / çocuklara yönelik DEĞİL.
-5. **Mağaza metinleri & görseller:**
-   - Metinler: `store-assets/listing-copy.md` (TR + EN)
-   - İkon: `assets/images/icon.png` (512×512 dışa aktar)
-   - Feature graphic: `store-assets/feature-graphic.png` (1024×500)
-   - Ekran görüntüleri: `store-assets/screenshots/` (release build'de birkaç yankıyla TR+EN yenilenebilir)
-6. **Test → Production:** Internal / Closed test (gerekiyorsa 12 testçi / 14 gün) → Production.
-
-## 7. Cihazda doğrulama [⬜ KALDI]
-
-- `.env` ile dev/release build alıp harita slate stili, 3B dünya kıta maskesi,
-  ses kaydı/oynatma ve ZIP dışa aktarmayı gerçek cihazda kontrol et.
-- `docs/accessibility.md` altındaki TalkBack, büyük yazı tipi ve hareket azaltma
-  maddelerini gözden geçir.
+1. Play Console'da **Echo Map** uygulamasını oluştur (sözleşme onay kutusu).
+2. Gizlilik politikası: `https://echomap.kutluhangil.dev/privacy-policy`
+3. Data Safety: `docs/data-safety.md`, metinler: `store-assets/listing-copy.md`,
+   ikon: `store-assets/icon-512.png`, feature graphic: `store-assets/feature-graphic.png`.
+4. Üretilen `.aab` dosyasını test kanalına yükle ve 14 gün kapalı test sonrası
+   üretim sürümüne geçir.
